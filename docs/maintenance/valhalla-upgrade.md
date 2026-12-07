@@ -6,7 +6,8 @@ sidebar_position: 1
 
 # Upgrading Valhalla
 
-Last run: **3.5.1 → 3.8.3**, 2026-08-15. 536 upstream commits, 23 conflicts, ~1 day of work.
+Last run: **3.8.3 → 3.9.3**, 2026-12-07. 117 upstream commits, 3 conflicts, regenerated artefacts and
+host/iOS/Android builds in an afternoon. Before that: 3.5.1 → 3.8.3, 2026-08-15 (536 commits, 23 conflicts).
 
 Valhalla lives in **three** places:
 
@@ -50,7 +51,7 @@ it — nothing we compile uses it.
 | `valhalla/baldr/graphreader_mbtiles.h` | fork-only file | never conflicts, but its includes rot — it followed `filesystem.h`, which upstream deleted |
 | `src/sif/bicyclecost.cc` | `non_network_penalty` | re-add our field and the `JSON_PBF_RANGED_DEFAULT` line |
 | `src/sif/pedestriancost.cc` | our `use_roads` stress model on pedestrian | port it onto upstream's current `EdgeCost` shape |
-| `proto/descriptors/options.proto` | **field numbers collide** | fork-only fields live at **200+**; upstream took 92 for `hierarchy_limits` |
+| `proto/descriptors/options.proto` | **field numbers collide** | fork-only fields live at **200+**; upstream took 92 for `hierarchy_limits`, 99 `steps_factor`, 100 `use_curvature` |
 | `src/skadi/sample.cc` | elevation is gutted on mobile | keep the `return NO_DATA_VALUE;` / commented bodies |
 | `src/tyr/locate_serializer.cc`, `src/thor/*`, `valhalla/worker.h` | null-tile guards, `ParseApi(customLocales)` | keep ours, adopt upstream's renames |
 | `src/baldr/datetime.cc` | we swallow a missing timezone instead of throwing | keep the `try`/`catch` |
@@ -197,11 +198,12 @@ grep -rn 'get_child("' src/loki/worker.cc src/thor/worker.cc src/worker.cc
 
 `libs-external/valhalla/CMakeLists.txt`:
 
-- add new non-`*.cc` sources by hand (`src/baldr/tz_alt.cpp`)
+- add new non-`*.cc` sources by hand (`src/baldr/tz_alt.cpp`) and new top-level TUs the globs miss
+  (`src/filesystem_utils.cc`, new in 3.9)
 - `src/exceptions.cc` is a separate TU since 3.6 (was inside `worker.cc`)
 - exclude what drags new dependencies: `src/loki/tile_action.cc` (vtzero + protozero)
 - include dirs must cover `config/tzdb`, `third_party/date/include`,
-  `third_party/unordered_dense/include`
+  `third_party/unordered_dense/include`, `third_party/flatbush` (3.9, `loki/polygon_search.cc`)
 - bump `config/valhalla/valhalla.h` to the new version
 
 Platform floors, raised for 3.8.3:
@@ -224,7 +226,9 @@ Cheapest first — a full build is not needed to find the breakage:
    the whole Valhalla include block in `ValhallaRoutingProxy.cpp` is skipped and the check proves
    nothing. `all/native/routing/**` and `routing-lib/native/routing/**`.
 3. tz host test ([§5](#5-the-timezone-database)).
-4. Real builds:
+4. Real builds. Xcode 27's `xcodebuild` rejects an iOS 13 deployment target (min 15), so the 13.0
+   floor is checked by configuring `scripts/routing` by hand with `-G "Unix Makefiles"
+   -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 -DCMAKE_OSX_SYSROOT=iphonesimulator` and running `make`:
    ```bash
    cd scripts && python3 build-routing-ios.py --ios-arch arm64-simulator --configuration Release
    ANDROID_HOME=~/Library/Android/sdk ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.3.13750724 \

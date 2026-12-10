@@ -76,6 +76,28 @@ These auto-merge and then break silently. Check each one after every merge:
 - `HAVE_FILESYSTEM` guards — deleted in the 3.8.3 merge. Upstream now uses `std::filesystem`
   everywhere, so the guards would compile out code the rest of the tree calls.
 
+### Two branches: `shared` and `mbtiles-support`
+
+`massif-maps/valhalla` carries two branches so that cairn (the full `valhalla_service`, mjolnir,
+elevation) and this SDK use one source:
+
+- `shared`: upstream plus what both want (`round_trip`, `unpaved_preference`, the cycleway fix, in-memory
+  elevation tiles). No mobile hack. cairn builds this.
+- `mbtiles-support`: `shared` plus the CARTOHACK mobile changes (mbtiles reader, no elevation sampling,
+  16 MB tile cache, logging shim). This SDK builds this.
+
+An upstream release goes `tag` → `shared` → `mbtiles-support`: merge the tag into `shared`, then
+`git merge shared` here. The merge into `mbtiles-support` is where the conflicts of §1 live.
+
+### Fork additions that are not conflicts either
+
+- `round_trip` (`src/thor/round_trip*.cc`, also carried by cairn's fork): proto
+  fields `Options.round_trip_options = 67`, `Costing.unpaved_preference = 201`, `Options.Action.round_trip = 14`.
+  The loki constructor reads `service_limits.round_trip.{max_locations,max_distance,max_candidates}`
+  with **no default**, so the default config of §7 has to carry them, in `all/native/assets` and `routing-lib/assets`.
+- `ValhallaRoutingProxy::RoundTrip` is the only caller: `loki.route`, `thor.round_trip`, `odin.narrate`,
+  `serializeDirections`. The action dispatcher is not involved, so it needs no `VALHALLA_SERVICES`.
+
 ## 3. Regenerate the protos
 
 The `.pb.cc`/`.pb.h` in `libs-external/valhalla/proto/valhalla/proto/` are checked in and **must be

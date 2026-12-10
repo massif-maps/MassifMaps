@@ -154,6 +154,17 @@ namespace massif { namespace api {
             return RESULT_OK;
         }
 
+        /** roundTrip(requestJson) -> JSON string. Blocking: use callAsync. */
+        Result roundTripRouting(Context&, void* obj, const CallArgs& args, PropertyValue& result) {
+            std::string requestJson;
+            if (!args.getString(0, requestJson)) {
+                return RESULT_BAD_SPEC;
+            }
+            result = PropertyValue::ofString(
+                static_cast<MultiValhallaOfflineRoutingService*>(obj)->roundTrip(requestJson));
+            return RESULT_OK;
+        }
+
         /** setConfigurationParameter(param, value) - valhalla's own limits, e.g. max distances. */
         Result setRoutingConfiguration(Context&, void* obj, const CallArgs& args, PropertyValue&) {
             std::string param;
@@ -186,6 +197,8 @@ namespace massif { namespace api {
                                 &addRoutingLocale);
         Methods::registerMethod("massif::MultiValhallaOfflineRoutingService", "lookAhead",
                                 &lookAheadRouting);
+        Methods::registerMethod("massif::MultiValhallaOfflineRoutingService", "roundTrip",
+                                &roundTripRouting);
         Methods::registerMethod("massif::MultiValhallaOfflineRoutingService",
                                 "setConfigurationParameter", &setRoutingConfiguration);
 #endif

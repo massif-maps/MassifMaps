@@ -158,6 +158,33 @@ direction is `false` and a bike contraflow street is `true`. `ahead` appears onl
 ends (`end`) or can no longer be entered (`noEntry`). Turn restrictions, time windows and gates are
 ignored. Use `callAsync`: it runs on the calling thread like `matchRoute`.
 
+## Round trips
+
+`roundTrip(requestJson)` on the offline service finds loops of a given length from a location, with
+no destination: the Valhalla `round_trip` action. It takes the body of a Valhalla `/round_trip`
+request, a JSON string, and returns Valhalla's JSON as a string. `costing` defaults to the service
+profile. Use `callAsync`: it runs on the calling thread like `matchRoute`.
+
+```json
+{"locations": [{"lat": 45.15, "lon": 6.87}],
+ "costing": "bicycle",
+ "round_trip": {"length": 8, "candidates": 3, "elevation_gain": {"target": 400}}}
+```
+
+
+`round_trip.length` is in kilometers. Further locations are places the loop has to pass. The optional
+keys are `candidates`, `length_tolerance`, `seed`, `elevation_gain` (`target`, `tolerance`),
+`heading`, `approach`, `avoid_defects` and `max_overlap`.
+
+The best loop is `trip`, the others `alternates`. Each has a `round_trip` block with `length_error`
+(relative to the length asked for), `overlap` (the share travelled twice), `elevation_gain`,
+`elevation_loss`, `crossings` and `turnaround`. Directions are off unless the request sets
+`directions_type`. Warnings 403 to 407 say why the loops are not what was asked for, for instance 405:
+no loop within `max_overlap`. A sparse network can only give out-and-backs.
+
+Tiles carry elevation, so `elevation_gain` needs no elevation service. The same call works on the web
+in the `full` module, and in `routing-lib` as `callRaw("round_trip", body)`.
+
 ## Indoor routing
 
 `SGREOfflineRoutingService` (experimental) routes over a graph the app provides as GeoJSON —

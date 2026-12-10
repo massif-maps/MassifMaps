@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Smoke test of routing on the web: loops from a location, offline, in the full module.
+     Build with scripts/build-web.py --profile full --variant full, serve the repo root with
+     web/demo/serve.py --dir . and open /web/module/round-trip.html. window.roundTripResult holds
+     what the module answered (ok: a loop of the length asked for), or the error. The fixture is one
+     level 2 tile of the Vanoise, packed in the .vtiles layout. -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Massif Maps - round trip</title>
+</head>
+<body>
+  <pre id="out">loading...</pre>
+  <script type="module">
+    import { Massif, loadModule } from '../js/massif.mjs';
+
+    const out = document.getElementById('out');
+    try {
+      const module = await loadModule({ moduleUrl: new URL('../../dist/web/massif-web-full.mjs', import.meta.url).href });
+      const massif = new Massif(module);
+
+      const tiles = new Uint8Array(await (await fetch('./fixtures/mont-cenis.vtiles')).arrayBuffer());
+      module.FS.mkdirTree('/routing');
+      module.FS.writeFile('/routing/mont-cenis.vtiles', tiles);
+
+      const router = massif.create('routing', 'router', { type: 'multi-valhalla-offline' });
+      massif.set(router, 'profile', 'bicycle');
+      massif.call(router, 'add', ['/routing/mont-cenis.vtiles']);
+
+      window.roundTrip = (body) => massif.call(router, 'roundTrip', [JSON.stringify(body)]);
+      const request = {
+        locations: [{ lat: 45.15, lon: 6.87 }],
+        round_trip: { length: 8, candidates: 2, seed: 1 },
+      };
+      const started = performance.now();
+      const result = window.roundTrip(request);
+      const round = result.trip.round_trip;
+      // a loop of the length asked for that does not retrace itself
+      const ok = Math.abs(round.length_error) < 0.1 && round.overlap < 0.1 && !result.warnings?.length;
+      window.roundTripResult = { ok, result, ms: Math.round(performance.now() - started) };
+    } catch (error) {
+      window.roundTripResult = { error: String(error) };
+    }
+    out.textContent = JSON.stringify(window.roundTripResult, null, 1).slice(0, 4000);
+  </script>
+</body>
+</html>

@@ -66,6 +66,15 @@ namespace massif {
         std::string lookAhead(double lat, double lon, double bearing, double lengthMeters, const std::string& profile) const;
 
         /**
+         * Finds loops of a given length from a location, with Valhalla's round_trip action.
+         * @param requestJson The body of a Valhalla /round_trip request: "locations" (the start, then the places the loop has to pass),
+         * "round_trip" with "length" in kilometers and the optional "candidates", "length_tolerance", "seed", "elevation_gain", "heading",
+         * "approach", "avoid_defects" and "max_overlap", and the usual "costing" and "costing_options". "costing" defaults to the service profile.
+         * @return The raw Valhalla JSON: the best loop as "trip", the others as "alternates", each with a "round_trip" block.
+         */
+        std::string roundTrip(const std::string& requestJson) const;
+
+        /**
          * Adds a new database.
          * @param database The database file patht to be added.
          */

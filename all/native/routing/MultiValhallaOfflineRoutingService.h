@@ -75,6 +75,13 @@ namespace massif {
         std::string roundTrip(const std::string& requestJson) const;
 
         /**
+         * Calculates a route from the body of a Valhalla /route request, as JSON: "locations", "costing", "costing_options", "exclude_locations".
+         * "costing" defaults to the service profile.
+         * @return The raw Valhalla JSON: "trip", with its legs and their encoded shapes.
+         */
+        std::string route(const std::string& requestJson) const;
+
+        /**
          * Reads the road attributes along a shape, with Valhalla's trace_attributes action.
          * @param requestJson The body of a Valhalla /trace_attributes request: "shape" or "encoded_polyline", "shape_match" (edge_walk, map_snap or walk_or_snap),
          * "filters" for the attributes wanted, and the usual "costing" and "costing_options". "costing" defaults to the service profile.

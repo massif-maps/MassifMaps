@@ -185,6 +185,23 @@ no loop within `max_overlap`. A sparse network can only give out-and-backs.
 Tiles carry elevation, so `elevation_gain` needs no elevation service. The same call works on the web
 in the `full` module, and in `routing-lib` as `callRaw("round_trip", body)`.
 
+The [loop generator example](/examples#loop-generator) runs it live in the browser, over a small
+routing package, with `route` and `traceAttributes` below to score each loop.
+
+## Raw routes
+
+`route(requestJson)` on the offline service is the Valhalla `route` action with its JSON in and out:
+the body of a Valhalla `/route` request as a string, Valhalla's JSON back as a string. It reaches what
+`calculateRoute` does not model, such as `exclude_locations`, `costing_options` of any costing and
+`directions_type`. `costing` defaults to the service profile. Use `callAsync`.
+
+```json
+{"locations": [{"lat": 45.15, "lon": 6.87}, {"lat": 45.2, "lon": 6.9}],
+ "costing": "bicycle", "directions_type": "none"}
+```
+
+The shape of each leg is an encoded polyline with six decimals, in `trip.legs[].shape`.
+
 ## Road attributes along a shape
 
 `traceAttributes(requestJson)` on the offline service reads what the road network says about a

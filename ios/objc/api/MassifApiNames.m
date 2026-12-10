@@ -611,6 +611,7 @@ MassifMethod const MassifMethodRemove = @"remove";
 MassifMethod const MassifMethodRemoveExternalDataSource = @"removeExternalDataSource";
 MassifMethod const MassifMethodRemoveFeature = @"removeFeature";
 MassifMethod const MassifMethodRoundTrip = @"roundTrip";
+MassifMethod const MassifMethodRoute = @"route";
 MassifMethod const MassifMethodScreenToMap = @"screenToMap";
 MassifMethod const MassifMethodSet = @"set";
 MassifMethod const MassifMethodSetAnchorPoint = @"setAnchorPoint";

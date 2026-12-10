@@ -623,6 +623,7 @@ const char* massif_property_name(massif_property property);
 #define MASSIF_METHOD_REMOVE_EXTERNAL_DATA_SOURCE "removeExternalDataSource"
 #define MASSIF_METHOD_REMOVE_FEATURE "removeFeature"
 #define MASSIF_METHOD_ROUND_TRIP "roundTrip"
+#define MASSIF_METHOD_ROUTE "route"
 #define MASSIF_METHOD_SCREEN_TO_MAP "screenToMap"
 #define MASSIF_METHOD_SET "set"
 #define MASSIF_METHOD_SET_ANCHOR_POINT "setAnchorPoint"

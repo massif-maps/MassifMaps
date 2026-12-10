@@ -37,15 +37,20 @@
       const round = result.trip.round_trip;
       // a loop of the length asked for that does not retrace itself
       const ok = Math.abs(round.length_error) < 0.1 && round.overlap < 0.1 && !result.warnings?.length;
-      // the first leg of the loop, read back edge by edge
+      // the way out of the loop, routed on its own and then read back edge by edge
       const leg = result.trip.legs[0];
+      const turn = result.trip.round_trip.turnaround;
+      const route = massif.call(router, 'route', [JSON.stringify({
+        locations: [request.locations[0], turn], directions_type: 'none',
+      })]);
       const trace = massif.call(router, 'traceAttributes', [JSON.stringify({
         encoded_polyline: leg.shape, shape_match: 'walk_or_snap',
         filters: { action: 'include', attributes: ['edge.length', 'edge.surface', 'edge.mean_elevation'] },
       })]);
       const traced = trace.edges.reduce((sum, edge) => sum + edge.length, 0);
+      const routed = route.trip.summary.length > 0;
       const read = trace.edges.length > 0 && Math.abs(traced / leg.summary.length - 1) < 0.1;
-      window.roundTripResult = { ok: ok && read, read, traced, result, ms: Math.round(performance.now() - started) };
+      window.roundTripResult = { ok: ok && routed && read, routed, read, traced, result, ms: Math.round(performance.now() - started) };
     } catch (error) {
       window.roundTripResult = { error: String(error) };
     }

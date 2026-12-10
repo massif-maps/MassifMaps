@@ -42,6 +42,7 @@ Inherited from `RoutingService`:
 | `matchRoute` | request: handle | object |
 | `remove` | database: string | bool |
 | `roundTrip` | requestJson: string | string |
+| `route` | requestJson: string | string |
 | `setConfigurationParameter` | param: string, value: json | void |
 | `traceAttributes` | requestJson: string | string |
 

@@ -1164,6 +1164,7 @@ FOUNDATION_EXPORT MassifMethod const MassifMethodRemove;
 FOUNDATION_EXPORT MassifMethod const MassifMethodRemoveExternalDataSource;
 FOUNDATION_EXPORT MassifMethod const MassifMethodRemoveFeature;
 FOUNDATION_EXPORT MassifMethod const MassifMethodRoundTrip;
+FOUNDATION_EXPORT MassifMethod const MassifMethodRoute;
 FOUNDATION_EXPORT MassifMethod const MassifMethodScreenToMap;
 FOUNDATION_EXPORT MassifMethod const MassifMethodSet;
 FOUNDATION_EXPORT MassifMethod const MassifMethodSetAnchorPoint;

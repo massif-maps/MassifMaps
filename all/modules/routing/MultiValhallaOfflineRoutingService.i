@@ -30,6 +30,7 @@
 !method(massif::MultiValhallaOfflineRoutingService, addLocale, arg(key, string), arg(json, string), returns(void))
 !method(massif::MultiValhallaOfflineRoutingService, lookAhead, arg(lat, float), arg(lon, float), arg(bearing, float), arg(lengthMeters, float), arg(profile, string), returns(string))
 !method(massif::MultiValhallaOfflineRoutingService, roundTrip, arg(requestJson, string), returns(string))
+!method(massif::MultiValhallaOfflineRoutingService, route, arg(requestJson, string), returns(string))
 !method(massif::MultiValhallaOfflineRoutingService, traceAttributes, arg(requestJson, string), returns(string))
 !method(massif::MultiValhallaOfflineRoutingService, setConfigurationParameter, arg(param, string), arg(value, json), returns(void))
 
@@ -37,6 +38,7 @@
 %std_io_exceptions(massif::MultiValhallaOfflineRoutingService::calculateRoute)
 %std_io_exceptions(massif::MultiValhallaOfflineRoutingService::lookAhead)
 %std_io_exceptions(massif::MultiValhallaOfflineRoutingService::roundTrip)
+%std_io_exceptions(massif::MultiValhallaOfflineRoutingService::route)
 %std_io_exceptions(massif::MultiValhallaOfflineRoutingService::traceAttributes)
 
 %feature("director") massif::MultiValhallaOfflineRoutingService;

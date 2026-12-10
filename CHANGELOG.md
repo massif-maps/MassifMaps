@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [v6.5.4] - 2026-12-10
+
+### Bug fixes
+
+- **ci:** publish the styles and style tools again when the shared wasm job is skipped ([#540](https://github.com/massif-maps/MassifMaps/pull/540)) ([`85a9b26`](https://github.com/massif-maps/MassifMaps/commit/85a9b26a44f792852f559b676180ce31ea1c6c70))
+
 ## [v6.5.3] - 2026-11-19
 
 

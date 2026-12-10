@@ -637,6 +637,7 @@ MassifMethod const MassifMethodStartDownloadArea = @"startDownloadArea";
 MassifMethod const MassifMethodStopAllDownloads = @"stopAllDownloads";
 MassifMethod const MassifMethodStopFlight = @"stopFlight";
 MassifMethod const MassifMethodToGeoJSON = @"toGeoJSON";
+MassifMethod const MassifMethodTraceAttributes = @"traceAttributes";
 MassifMethod const MassifMethodUpdateFeature = @"updateFeature";
 MassifEvent const MassifEventCelestialClicked = @"celestial.clicked";
 MassifEvent const MassifEventDownloadCompleted = @"download.completed";

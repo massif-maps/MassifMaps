@@ -6055,6 +6055,18 @@
           ],
           "returns": "void",
           "returnClass": null
+        },
+        {
+          "cppClass": "massif::MultiValhallaOfflineRoutingService",
+          "name": "traceAttributes",
+          "args": [
+            {
+              "name": "requestJson",
+              "type": "string"
+            }
+          ],
+          "returns": "string",
+          "returnClass": null
         }
       ],
       "events": []

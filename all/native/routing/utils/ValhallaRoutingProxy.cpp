@@ -289,6 +289,41 @@ namespace massif {
         return resultString;
     }
 
+    std::string ValhallaRoutingProxy::TraceAttributes(const std::vector<std::shared_ptr<sqlite3pp::database> >& databases, const std::string& profile, const Variant& config, const std::string& requestJson) {
+        std::string resultString;
+        try {
+            picojson::value request;
+            std::string error = picojson::parse(request, requestJson);
+            if (!error.empty() || !request.is<picojson::object>()) {
+                throw std::runtime_error("The request is not a JSON object: " + error);
+            }
+            picojson::object& requestObject = request.get<picojson::object>();
+            if (requestObject.find("costing") == requestObject.end()) {
+                requestObject["costing"] = picojson::value(profile);
+            }
+
+            std::stringstream ss;
+            ss << config.toPicoJSON().serialize();
+            boost::property_tree::ptree configTree;
+            rapidjson::read_json(ss, configTree);
+            auto reader = std::make_shared<valhalla::baldr::GraphReader>(databases);
+
+            valhalla::Api api;
+            valhalla::ParseApi(request.serialize(), valhalla::Options::trace_attributes, api, valhalla_locales);
+
+            valhalla::loki::loki_worker_t lokiworker(configTree, reader);
+            lokiworker.trace(api);
+            valhalla::thor::thor_worker_t thorworker(configTree, reader);
+            resultString = thorworker.trace_attributes(api);
+            lokiworker.cleanup();
+            thorworker.cleanup();
+        }
+        catch (const std::exception& ex) {
+            throw GenericException("Exception while tracing attributes", ex.what());
+        }
+        return resultString;
+    }
+
     namespace {
         const int LOOK_AHEAD_MAX_JUNCTIONS = 16;
         const int LOOK_AHEAD_MAX_STEPS = 256;

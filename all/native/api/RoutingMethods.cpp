@@ -165,6 +165,17 @@ namespace massif { namespace api {
             return RESULT_OK;
         }
 
+        /** traceAttributes(requestJson) -> JSON string. Blocking: use callAsync. */
+        Result traceAttributesRouting(Context&, void* obj, const CallArgs& args, PropertyValue& result) {
+            std::string requestJson;
+            if (!args.getString(0, requestJson)) {
+                return RESULT_BAD_SPEC;
+            }
+            result = PropertyValue::ofString(
+                static_cast<MultiValhallaOfflineRoutingService*>(obj)->traceAttributes(requestJson));
+            return RESULT_OK;
+        }
+
         /** setConfigurationParameter(param, value) - valhalla's own limits, e.g. max distances. */
         Result setRoutingConfiguration(Context&, void* obj, const CallArgs& args, PropertyValue&) {
             std::string param;
@@ -199,6 +210,8 @@ namespace massif { namespace api {
                                 &lookAheadRouting);
         Methods::registerMethod("massif::MultiValhallaOfflineRoutingService", "roundTrip",
                                 &roundTripRouting);
+        Methods::registerMethod("massif::MultiValhallaOfflineRoutingService", "traceAttributes",
+                                &traceAttributesRouting);
         Methods::registerMethod("massif::MultiValhallaOfflineRoutingService",
                                 "setConfigurationParameter", &setRoutingConfiguration);
 #endif

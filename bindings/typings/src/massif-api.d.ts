@@ -11991,6 +11991,7 @@ export interface MethodTypes {
         remove: { args: [database: string]; result: boolean };
         roundTrip: { args: [requestJson: string]; result: string };
         setConfigurationParameter: { args: [param: string, value: Json]; result: void };
+        traceAttributes: { args: [requestJson: string]; result: string };
     };
     'massif::NMLModel': {
     };

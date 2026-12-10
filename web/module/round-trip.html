@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Smoke test of routing on the web: loops from a location, offline, in the full module.
+<!-- Smoke test of routing on the web: loops from a location, a route and the attributes along it, offline, in the full module.
      Build with scripts/build-web.py --profile full --variant full, serve the repo root with
      web/demo/serve.py --dir . and open /web/module/round-trip.html. window.roundTripResult holds
      what the module answered (ok: a loop of the length asked for), or the error. The fixture is one
@@ -37,7 +37,15 @@
       const round = result.trip.round_trip;
       // a loop of the length asked for that does not retrace itself
       const ok = Math.abs(round.length_error) < 0.1 && round.overlap < 0.1 && !result.warnings?.length;
-      window.roundTripResult = { ok, result, ms: Math.round(performance.now() - started) };
+      // the first leg of the loop, read back edge by edge
+      const leg = result.trip.legs[0];
+      const trace = massif.call(router, 'traceAttributes', [JSON.stringify({
+        encoded_polyline: leg.shape, shape_match: 'walk_or_snap',
+        filters: { action: 'include', attributes: ['edge.length', 'edge.surface', 'edge.mean_elevation'] },
+      })]);
+      const traced = trace.edges.reduce((sum, edge) => sum + edge.length, 0);
+      const read = trace.edges.length > 0 && Math.abs(traced / leg.summary.length - 1) < 0.1;
+      window.roundTripResult = { ok: ok && read, read, traced, result, ms: Math.round(performance.now() - started) };
     } catch (error) {
       window.roundTripResult = { error: String(error) };
     }

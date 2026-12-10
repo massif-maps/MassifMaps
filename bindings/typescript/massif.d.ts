@@ -9092,6 +9092,7 @@ export interface MethodTypes {
     remove: (database: string) => boolean;
     roundTrip: (requestJson: string) => string;
     setConfigurationParameter: (param: string, value: Json) => void;
+    traceAttributes: (requestJson: string) => string;
   };
   "massif::NMLModel": {
   };

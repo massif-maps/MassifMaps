@@ -43,6 +43,7 @@ Inherited from `RoutingService`:
 | `remove` | database: string | bool |
 | `roundTrip` | requestJson: string | string |
 | `setConfigurationParameter` | param: string, value: json | void |
+| `traceAttributes` | requestJson: string | string |
 
 ## `"valhalla-offline"` — ValhallaOfflineRoutingService {#spec-valhalla-offline}
 

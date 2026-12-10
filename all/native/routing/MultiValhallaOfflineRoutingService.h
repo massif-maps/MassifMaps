@@ -75,6 +75,14 @@ namespace massif {
         std::string roundTrip(const std::string& requestJson) const;
 
         /**
+         * Reads the road attributes along a shape, with Valhalla's trace_attributes action.
+         * @param requestJson The body of a Valhalla /trace_attributes request: "shape" or "encoded_polyline", "shape_match" (edge_walk, map_snap or walk_or_snap),
+         * "filters" for the attributes wanted, and the usual "costing" and "costing_options". "costing" defaults to the service profile.
+         * @return The raw Valhalla JSON: "edges", with their attributes and the shape indices they cover.
+         */
+        std::string traceAttributes(const std::string& requestJson) const;
+
+        /**
          * Adds a new database.
          * @param database The database file patht to be added.
          */

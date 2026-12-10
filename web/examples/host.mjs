@@ -30,6 +30,16 @@ export function createHost(root, map) {
         action(on);
       });
     },
+    /** One button per option, the chosen one lit; `action` gets the option's index. */
+    choice(options, selected, action) {
+      const buttons = options.map((label, index) => element('button', index === selected ? 'on' : '', bar, label));
+      buttons.forEach((button, index) =>
+        button.addEventListener('click', () => {
+          buttons.forEach((other) => (other.className = other === button ? 'on' : ''));
+          action(index);
+        }),
+      );
+    },
     slider(label, min, max, value, action, format = (number) => number.toFixed(2)) {
       const row = element('label', 'example-slider', bar);
       const text = element('span', '', row);

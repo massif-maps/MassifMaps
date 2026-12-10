@@ -489,6 +489,9 @@ if(EMSCRIPTEN)
     "-sMALLOC=mimalloc"
     "-sMIN_WEBGL_VERSION=2" "-sMAX_WEBGL_VERSION=2" "-sFULL_ES3"
     "-sALLOW_MEMORY_GROWTH=1"
+    # The 64 KB default overflows in the GeoJSON source on a line of a few thousand points, as an
+    # opaque "memory access out of bounds".
+    "-sSTACK_SIZE=2MB"
     "-sMODULARIZE=1" "-sEXPORT_ES6=1"
     # stringToNewUTF8/UTF8ToString are what PlatformUtils and the demo read location through; FS is
     # how the host page pushes assets and fonts into the virtual filesystem.

@@ -122,7 +122,7 @@ namespace routing {
          * already contain that key.
          *
          * @param endpoint  Endpoint name: "route", "trace_attributes",
-         *                  "trace_route", "centroid". Building with
+         *                  "trace_route", "centroid", "round_trip". Building with
          *                  -DVALHALLA_SERVICES=ON adds "matrix", "isochrone",
          *                  "locate", "height", "expansion" and "status";
          *                  without it those throw "Unknown Valhalla endpoint".

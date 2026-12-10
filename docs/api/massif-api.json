@@ -6030,6 +6030,18 @@
         },
         {
           "cppClass": "massif::MultiValhallaOfflineRoutingService",
+          "name": "roundTrip",
+          "args": [
+            {
+              "name": "requestJson",
+              "type": "string"
+            }
+          ],
+          "returns": "string",
+          "returnClass": null
+        },
+        {
+          "cppClass": "massif::MultiValhallaOfflineRoutingService",
           "name": "setConfigurationParameter",
           "args": [
             {

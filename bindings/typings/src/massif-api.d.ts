@@ -11989,6 +11989,7 @@ export interface MethodTypes {
         lookAhead: { args: [lat: number, lon: number, bearing: number, lengthMeters: number, profile: string]; result: string };
         matchRoute: { args: [request: Handle]; result: Handle<'massif::RouteMatchingResult'>; resultClass: 'massif::RouteMatchingResult' };
         remove: { args: [database: string]; result: boolean };
+        roundTrip: { args: [requestJson: string]; result: string };
         setConfigurationParameter: { args: [param: string, value: Json]; result: void };
     };
     'massif::NMLModel': {

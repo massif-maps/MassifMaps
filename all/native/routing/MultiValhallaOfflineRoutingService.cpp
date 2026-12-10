@@ -211,6 +211,32 @@ namespace massif {
         return result;
     }
 
+    std::string MultiValhallaOfflineRoutingService::roundTrip(const std::string& requestJson) const {
+        std::string result;
+        accessLocalPackages([this, &result, &requestJson](const std::map<std::string, std::shared_ptr<ValhallaRoutingPackageHandler> >& packageHandlerMap) {
+            std::vector<std::shared_ptr<sqlite3pp::database> > packageDatabases;
+            for (auto it = packageHandlerMap.begin(); it != packageHandlerMap.end(); it++) {
+                if (auto valhallaRoutingHandler = std::dynamic_pointer_cast<ValhallaRoutingPackageHandler>(it->second)) {
+                    if (std::shared_ptr<sqlite3pp::database> database = valhallaRoutingHandler->getDatabase()) {
+                        packageDatabases.push_back(database);
+                    }
+                }
+            }
+
+            std::string profile;
+            Variant configuration;
+            {
+                std::lock_guard<std::recursive_mutex> lock(_mutex);
+                profile = _profile;
+                configuration = _configuration;
+            }
+
+            result = ValhallaRoutingProxy::RoundTrip(packageDatabases, profile, configuration, requestJson);
+        });
+
+        return result;
+    }
+
     void MultiValhallaOfflineRoutingService::addLocale(const std::string& key, const std::string& json) const {
         std::lock_guard<std::recursive_mutex> lock(_mutex);
         ValhallaRoutingProxy::AddLocale(key, json);

@@ -9090,6 +9090,7 @@ export interface MethodTypes {
     lookAhead: (lat: number, lon: number, bearing: number, lengthMeters: number, profile: string) => string;
     matchRoute: (request: Handle) => Handle<"massif::RouteMatchingResult">;
     remove: (database: string) => boolean;
+    roundTrip: (requestJson: string) => string;
     setConfigurationParameter: (param: string, value: Json) => void;
   };
   "massif::NMLModel": {

@@ -25,6 +25,7 @@ static const char valhalla_default_config[] = R"({
       "transit_available",
       "expansion",
       "centroid",
+      "round_trip",
       "status"
     ],
     "logging": {
@@ -188,6 +189,11 @@ static const char valhalla_default_config[] = R"({
     "centroid": {
       "max_distance": 200000.0,
       "max_locations": 5
+    },
+    "round_trip": {
+      "max_candidates": 10,
+      "max_distance": 150000.0,
+      "max_locations": 10
     },
     "isochrone": {
       "max_contours": 4,

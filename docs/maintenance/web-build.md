@@ -581,6 +581,8 @@ What it has to get right, and each was a bug first:
 - **Routing, geocoding and offline packages.** The release and the site build the `standard`
   profile: sqlite (so the persistent tile cache, kept in OPFS) but no Valhalla, no geocoder and no
   package manager. `--profile full` builds and runs; nothing ships it.
+  `web/module/round-trip.html` is its smoke page: it writes a one-tile `.vtiles` into the module's
+  filesystem, adds it to a `multi-valhalla-offline` service and asks for a loop.
 - **Shadows and the sky** are barely tested here. 3D terrain, the depth pre-pass and a post-process
   effect are exercised by the peak finder example; shadows are not.
 Raster tiles, MVT decoded through mapnikvt and styled by CartoCSS, and labels with halos and

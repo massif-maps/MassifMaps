@@ -1162,6 +1162,7 @@ public final class ApiNames {
     public static final String METHOD_REMOVE = "remove";
     public static final String METHOD_REMOVE_EXTERNAL_DATA_SOURCE = "removeExternalDataSource";
     public static final String METHOD_REMOVE_FEATURE = "removeFeature";
+    public static final String METHOD_ROUND_TRIP = "roundTrip";
     public static final String METHOD_SCREEN_TO_MAP = "screenToMap";
     public static final String METHOD_SET = "set";
     public static final String METHOD_SET_ANCHOR_POINT = "setAnchorPoint";

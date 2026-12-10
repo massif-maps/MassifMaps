@@ -109,6 +109,7 @@ std::string ValhallaRoutingProxy::CallRaw(
     else if (endpoint == "trace_route"       ) action = valhalla::Options::trace_route;
     else if (endpoint == "trace_attributes"  ) action = valhalla::Options::trace_attributes;
     else if (endpoint == "centroid"          ) action = valhalla::Options::centroid;
+    else if (endpoint == "round_trip"        ) action = valhalla::Options::round_trip;
 #ifdef _MASSIF_VALHALLA_SERVICES
     else if (endpoint == "locate"            ) action = valhalla::Options::locate;
     else if (endpoint == "matrix" ||
@@ -191,6 +192,13 @@ std::string ValhallaRoutingProxy::CallRaw(
         case valhalla::Options::centroid:
             thorWorker.centroid(api);
             result = valhalla::tyr::serializePbf(api);
+            break;
+
+        case valhalla::Options::round_trip:
+            lokiWorker.route(api);
+            thorWorker.round_trip(api);
+            odinWorker.narrate(api);
+            result = valhalla::tyr::serializeDirections(api);
             break;
 
         default:

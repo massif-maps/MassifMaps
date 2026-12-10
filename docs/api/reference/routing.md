@@ -38,8 +38,10 @@ Inherited from `RoutingService`:
 | `add` | database: string | void |
 | `addLocale` | key: string, json: string | void |
 | `calculateRoute` | request: handle | object |
+| `lookAhead` | lat: float, lon: float, bearing: float, lengthMeters: float, profile: string | string |
 | `matchRoute` | request: handle | object |
 | `remove` | database: string | bool |
+| `roundTrip` | requestJson: string | string |
 | `setConfigurationParameter` | param: string, value: json | void |
 
 ## `"valhalla-offline"` — ValhallaOfflineRoutingService {#spec-valhalla-offline}

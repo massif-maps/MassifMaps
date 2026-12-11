@@ -6042,6 +6042,18 @@
         },
         {
           "cppClass": "massif::MultiValhallaOfflineRoutingService",
+          "name": "route",
+          "args": [
+            {
+              "name": "requestJson",
+              "type": "string"
+            }
+          ],
+          "returns": "string",
+          "returnClass": null
+        },
+        {
+          "cppClass": "massif::MultiValhallaOfflineRoutingService",
           "name": "setConfigurationParameter",
           "args": [
             {
@@ -6054,6 +6066,18 @@
             }
           ],
           "returns": "void",
+          "returnClass": null
+        },
+        {
+          "cppClass": "massif::MultiValhallaOfflineRoutingService",
+          "name": "traceAttributes",
+          "args": [
+            {
+              "name": "requestJson",
+              "type": "string"
+            }
+          ],
+          "returns": "string",
           "returnClass": null
         }
       ],

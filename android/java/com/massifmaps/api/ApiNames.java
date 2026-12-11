@@ -1163,6 +1163,7 @@ public final class ApiNames {
     public static final String METHOD_REMOVE_EXTERNAL_DATA_SOURCE = "removeExternalDataSource";
     public static final String METHOD_REMOVE_FEATURE = "removeFeature";
     public static final String METHOD_ROUND_TRIP = "roundTrip";
+    public static final String METHOD_ROUTE = "route";
     public static final String METHOD_SCREEN_TO_MAP = "screenToMap";
     public static final String METHOD_SET = "set";
     public static final String METHOD_SET_ANCHOR_POINT = "setAnchorPoint";
@@ -1189,6 +1190,7 @@ public final class ApiNames {
     public static final String METHOD_STOP_ALL_DOWNLOADS = "stopAllDownloads";
     public static final String METHOD_STOP_FLIGHT = "stopFlight";
     public static final String METHOD_TO_GEO_JSON = "toGeoJSON";
+    public static final String METHOD_TRACE_ATTRIBUTES = "traceAttributes";
     public static final String METHOD_UPDATE_FEATURE = "updateFeature";
 
     // --- events ----------------------------------------------------------

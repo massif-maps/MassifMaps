@@ -1164,6 +1164,7 @@ FOUNDATION_EXPORT MassifMethod const MassifMethodRemove;
 FOUNDATION_EXPORT MassifMethod const MassifMethodRemoveExternalDataSource;
 FOUNDATION_EXPORT MassifMethod const MassifMethodRemoveFeature;
 FOUNDATION_EXPORT MassifMethod const MassifMethodRoundTrip;
+FOUNDATION_EXPORT MassifMethod const MassifMethodRoute;
 FOUNDATION_EXPORT MassifMethod const MassifMethodScreenToMap;
 FOUNDATION_EXPORT MassifMethod const MassifMethodSet;
 FOUNDATION_EXPORT MassifMethod const MassifMethodSetAnchorPoint;
@@ -1190,6 +1191,7 @@ FOUNDATION_EXPORT MassifMethod const MassifMethodStartDownloadArea;
 FOUNDATION_EXPORT MassifMethod const MassifMethodStopAllDownloads;
 FOUNDATION_EXPORT MassifMethod const MassifMethodStopFlight;
 FOUNDATION_EXPORT MassifMethod const MassifMethodToGeoJSON;
+FOUNDATION_EXPORT MassifMethod const MassifMethodTraceAttributes;
 FOUNDATION_EXPORT MassifMethod const MassifMethodUpdateFeature;
 
 /** An event name. */

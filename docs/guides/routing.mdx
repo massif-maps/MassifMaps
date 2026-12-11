@@ -185,6 +185,40 @@ no loop within `max_overlap`. A sparse network can only give out-and-backs.
 Tiles carry elevation, so `elevation_gain` needs no elevation service. The same call works on the web
 in the `full` module, and in `routing-lib` as `callRaw("round_trip", body)`.
 
+The [loop generator example](/examples#loop-generator) runs it live in the browser, over a small
+routing package, with `route` and `traceAttributes` below to score each loop.
+
+## Raw routes
+
+`route(requestJson)` on the offline service is the Valhalla `route` action with its JSON in and out:
+the body of a Valhalla `/route` request as a string, Valhalla's JSON back as a string. It reaches what
+`calculateRoute` does not model, such as `exclude_locations`, `costing_options` of any costing and
+`directions_type`. `costing` defaults to the service profile. Use `callAsync`.
+
+```json
+{"locations": [{"lat": 45.15, "lon": 6.87}, {"lat": 45.2, "lon": 6.9}],
+ "costing": "bicycle", "directions_type": "none"}
+```
+
+The shape of each leg is an encoded polyline with six decimals, in `trip.legs[].shape`.
+
+## Road attributes along a shape
+
+`traceAttributes(requestJson)` on the offline service reads what the road network says about a
+line: the Valhalla `trace_attributes` action. It takes the body of a Valhalla `/trace_attributes`
+request, a JSON string, and returns Valhalla's JSON as a string. `costing` defaults to the service
+profile. Use `callAsync`: it runs on the calling thread like `matchRoute`.
+
+```json
+{"encoded_polyline": "...", "shape_match": "walk_or_snap", "costing": "pedestrian",
+ "filters": {"action": "include", "attributes": ["edge.length", "edge.surface", "edge.weighted_grade",
+                                                    "edge.begin_shape_index", "edge.end_shape_index"]}}
+```
+
+`edges` in the answer carry the attributes asked for, and the shape indices each one covers. It is how
+a loop from `roundTrip` is broken down by surface, grade or road class. Long shapes are best sent
+in chunks of a few hundred points: the edge walk recurses once per edge.
+
 ## Indoor routing
 
 `SGREOfflineRoutingService` (experimental) routes over a graph the app provides as GeoJSON —

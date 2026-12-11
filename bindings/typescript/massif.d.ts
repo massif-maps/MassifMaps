@@ -9091,7 +9091,9 @@ export interface MethodTypes {
     matchRoute: (request: Handle) => Handle<"massif::RouteMatchingResult">;
     remove: (database: string) => boolean;
     roundTrip: (requestJson: string) => string;
+    route: (requestJson: string) => string;
     setConfigurationParameter: (param: string, value: Json) => void;
+    traceAttributes: (requestJson: string) => string;
   };
   "massif::NMLModel": {
   };

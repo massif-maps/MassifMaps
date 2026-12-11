@@ -1,0 +1,720 @@
+#loopdemo * {
+    box-sizing: border-box;
+}
+#loopdemo {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    pointer-events: none;
+    font: 13px/1.4 system-ui, sans-serif;
+    color: #1c1c1e;
+}
+#loopdemo aside {
+    pointer-events: auto;
+    width: 340px;
+    flex: none;
+    padding: 14px;
+    overflow-y: auto;
+    border-right: 1px solid #ddd;
+    background: #fafafa;
+}
+#loopdemo h1 {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+#loopdemo .hint {
+    margin: 0 0 12px;
+    color: #666;
+}
+#loopdemo label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+}
+#loopdemo label output {
+    float: right;
+    font-weight: 400;
+    color: #444;
+}
+#loopdemo input[type='range'] {
+    width: 100%;
+}
+#loopdemo .check {
+    font-weight: 400;
+}
+#loopdemo .row {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+}
+#loopdemo .row label {
+    flex: 1;
+}
+#loopdemo .row input,
+#loopdemo .row select {
+    width: 100%;
+}
+#loopdemo button {
+    flex: 1;
+    margin-top: 12px;
+    padding: 8px;
+    border: 0;
+    border-radius: 6px;
+    background: #2b6cb0;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+#loopdemo button.secondary {
+    background: #888;
+}
+#loopdemo button:disabled {
+    opacity: 0.5;
+}
+#loopdemo #status {
+    margin: 10px 0;
+    min-height: 18px;
+    color: #666;
+}
+#loopdemo .card {
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border: 2px solid #e2e2e2;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+}
+#loopdemo .card.selected {
+    border-color: #2b6cb0;
+}
+#loopdemo .card header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+}
+#loopdemo .card .score {
+    padding: 0 6px;
+    border-radius: 10px;
+    color: white;
+}
+#loopdemo .card dl {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px 6px;
+    margin: 6px 0 0;
+}
+#loopdemo .card dt {
+    font-size: 10px;
+    color: #777;
+    text-transform: uppercase;
+}
+#loopdemo .card dd {
+    margin: 0;
+    font-weight: 600;
+}
+#loopdemo main {
+    position: relative;
+    flex: 1;
+}
+#loopdemo #markers {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+#loopdemo #markers > * {
+    position: absolute;
+}
+#loopdemo #markers > div > svg {
+    display: block;
+}
+#loopdemo #mapLegend,
+#loopdemo #detail,
+#loopdemo #addWaypoint,
+#loopdemo #markers > * {
+    pointer-events: auto;
+}
+#loopdemo #detail {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 6px 10px 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+#loopdemo #detailBody {
+    display: flex;
+    gap: 14px;
+    height: 208px;
+    margin-top: 4px;
+}
+#loopdemo #detail.collapsed #detailBody {
+    display: none;
+}
+#loopdemo #detailToggle {
+    margin: 0;
+}
+#loopdemo #detailLeft,
+#loopdemo #midCol,
+#loopdemo #issues {
+    min-height: 0;
+    overflow-y: auto;
+}
+#loopdemo #issues {
+    flex: none;
+    width: 310px;
+    padding-right: 4px;
+}
+#loopdemo #issues > :first-child {
+    margin-top: 0;
+}
+#loopdemo #mapLegend {
+    position: absolute;
+    z-index: 2;
+    top: 12px;
+    left: 12px;
+    max-width: 290px;
+    max-height: calc(100% - 300px);
+    overflow-y: auto;
+    padding: 4px 6px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+    font-size: 11px;
+}
+#loopdemo #mapLegend.closed #legendBody {
+    display: none;
+}
+#loopdemo #mapLegend button {
+    margin: 0;
+}
+#loopdemo #mapLegend h4 {
+    margin: 8px 0 3px;
+    font-size: 10px;
+    color: #777;
+    text-transform: uppercase;
+}
+#loopdemo #mapLegend #legendBody > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+}
+#loopdemo #mapLegend i,
+#loopdemo #mapLegend b,
+#loopdemo #mapLegend svg {
+    flex: none;
+}
+#loopdemo #mapLegend i.line {
+    width: 22px;
+    height: 4px;
+    border-radius: 2px;
+}
+#loopdemo #mapLegend i.line.thin {
+    height: 3px;
+}
+#loopdemo #mapLegend i.line.contour {
+    height: 1px;
+}
+#loopdemo #mapLegend i.line.halo {
+    height: 11px;
+    background: rgba(233, 30, 140, 0.5);
+    border-radius: 6px;
+}
+#loopdemo #mapLegend i.shade {
+    width: 22px;
+    height: 10px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #fff, #b8ad98 60%, #6e6350);
+}
+#loopdemo #mapLegend i.strip {
+    width: 22px;
+    height: 6px;
+    background: linear-gradient(90deg, #2b6cb0 50%, #e07b00 50%);
+}
+#loopdemo #mapLegend i.area.grade {
+    border-color: #888;
+    background: linear-gradient(90deg, #80cbc4, #d4e157, #ffc107, #fb8c00, #d32f2f);
+}
+#loopdemo #mapLegend i.area.pink {
+    border-color: #e91e8c;
+    background: rgba(233, 30, 140, 0.25);
+}
+#loopdemo #mapLegend i.area.cyan {
+    border-color: #00b8d4;
+    background: rgba(0, 229, 255, 0.25);
+}
+#loopdemo #mapLegend b.lbl {
+    width: 22px;
+    font-size: 10px;
+    text-align: center;
+}
+#loopdemo #mapLegend i.area {
+    width: 22px;
+    height: 10px;
+    border: 1px solid #2b6cb0;
+    background: rgba(43, 108, 176, 0.25);
+}
+#loopdemo #mapLegend i.bar {
+    display: inline-block;
+    width: 14px;
+    height: 7px;
+    border-radius: 3px;
+}
+#loopdemo #mapLegend .pin {
+    width: 12px;
+    height: 16px;
+}
+#loopdemo #mapLegend .dot {
+    margin: 0 6px 0 5px;
+}
+#loopdemo #mapLegend .wp.mini {
+    width: 16px;
+    height: 16px;
+    font-size: 9px;
+    line-height: 12px;
+    cursor: default;
+}
+#loopdemo #mapLegend .tag {
+    display: inline-block;
+    width: 4px;
+    height: 12px;
+    border-radius: 2px;
+}
+#loopdemo #mapLegend .tag.red {
+    background: #d62828;
+}
+#loopdemo #mapLegend .tag.orange {
+    background: #e07b00;
+}
+#loopdemo #mapLegend .tag.green {
+    background: #2e8b57;
+}
+#loopdemo #profile {
+    display: block;
+    width: 100%;
+    height: 138px;
+    cursor: crosshair;
+}
+#loopdemo #detailLeft {
+    position: relative;
+}
+#loopdemo #profileTip {
+    position: absolute;
+    z-index: 3;
+    padding: 3px 6px;
+    border-radius: 4px;
+    background: rgba(30, 30, 30, 0.9);
+    color: #fff;
+    font-size: 10px;
+    line-height: 1.3;
+    white-space: pre;
+    pointer-events: none;
+}
+#loopdemo details.request summary {
+    color: #777;
+    font-size: 10px;
+    cursor: pointer;
+}
+#loopdemo #request {
+    margin: 4px 0 0;
+    font-size: 10px;
+    color: #555;
+    white-space: pre-wrap;
+}
+#loopdemo #detailLeft {
+    flex: 1;
+    min-width: 0;
+}
+#loopdemo #midCol {
+    flex: none;
+    width: 290px;
+    font-size: 11px;
+}
+#loopdemo .subtabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+#loopdemo .subtabs button {
+    margin: 0;
+    padding: 2px 10px;
+    font-size: 11px;
+    background: #e6e6ea;
+    color: #333;
+}
+#loopdemo .subtabs button.on {
+    background: #2b6cb0;
+    color: #fff;
+}
+#loopdemo #stats h5 {
+    margin: 8px 0 3px;
+    color: #777;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+#loopdemo #stats h5:first-child {
+    margin-top: 0;
+}
+#loopdemo .keynums {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px 6px;
+}
+#loopdemo .keynums span {
+    display: block;
+    color: #777;
+    font-size: 9px;
+    text-transform: uppercase;
+}
+#loopdemo .keynums b {
+    font-weight: 600;
+}
+#loopdemo .stack {
+    display: flex;
+    height: 9px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #e4e4e4;
+}
+#loopdemo .stack i {
+    display: block;
+    height: 100%;
+}
+#loopdemo .stackkey {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 8px;
+    margin-top: 3px;
+}
+#loopdemo .stackkey span:nth-child(odd) i {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border-radius: 2px;
+}
+#loopdemo .stackkey span:nth-child(even) {
+    color: #666;
+    text-align: right;
+}
+#loopdemo .section {
+    display: block;
+    width: 100%;
+    margin: 0 0 2px;
+    padding: 2px 6px;
+    border: 0;
+    border-left: 4px solid #999;
+    border-radius: 3px;
+    background: #f3f3f5;
+    color: #222;
+    font-size: 11px;
+    text-align: left;
+    cursor: pointer;
+}
+#loopdemo .section:hover {
+    background: #e4ecf6;
+}
+#loopdemo .section small {
+    color: #777;
+}
+#loopdemo #mapLegend label.check {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 3px;
+    font-weight: 500;
+}
+#loopdemo #mapLegend label.check select {
+    width: auto;
+    margin: 0;
+    padding: 0 2px;
+    font-size: 11px;
+}
+#loopdemo #mapLegend label.check input {
+    margin: 0;
+}
+#loopdemo #mapLegend[data-mode='surface'] .mode-grade,
+#loopdemo #mapLegend[data-mode='grade'] .mode-surface {
+    display: none !important;
+}
+#loopdemo #mapLegend i.line.halo.thinner {
+    height: 7px;
+}
+#loopdemo #breakdown .term {
+    display: grid;
+    grid-template-columns: 86px 1fr 28px;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+}
+#loopdemo #breakdown .bar {
+    height: 7px;
+    border-radius: 4px;
+    background: #e4e4e4;
+    overflow: hidden;
+}
+#loopdemo #breakdown .bar i {
+    display: block;
+    height: 100%;
+}
+#loopdemo #breakdown .term span:last-child {
+    text-align: right;
+    color: #666;
+}
+#loopdemo .dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 4px;
+    border-radius: 50%;
+    border: 1.5px solid white;
+    box-shadow: 0 0 0 1px #888;
+}
+#loopdemo .chips {
+    display: flex;
+    gap: 6px;
+}
+#loopdemo .chips button {
+    margin: 0;
+    padding: 6px 4px;
+    background: #e8e8ea;
+    color: #333;
+}
+#loopdemo .chips button.on {
+    background: #2b6cb0;
+    color: white;
+}
+#loopdemo .tabs {
+    display: flex;
+    margin-top: 12px;
+    border-bottom: 1px solid #ddd;
+}
+#loopdemo .tabs button {
+    margin: 0;
+    padding: 6px;
+    border-radius: 0;
+    background: none;
+    color: #666;
+    border-bottom: 2px solid transparent;
+}
+#loopdemo .tabs button.on {
+    color: #1c1c1e;
+    border-bottom-color: #2b6cb0;
+}
+#loopdemo details {
+    margin-top: 8px;
+    border: 1px solid #e2e2e2;
+    border-radius: 6px;
+    background: white;
+}
+#loopdemo summary {
+    padding: 6px 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+#loopdemo details > div {
+    padding: 0 8px 8px;
+}
+#loopdemo details label {
+    margin-top: 6px;
+    font-weight: 500;
+}
+#loopdemo details label.check {
+    font-weight: 500;
+}
+#loopdemo details select {
+    width: 100%;
+    margin-top: 2px;
+}
+#loopdemo [hidden] {
+    display: none !important;
+}
+#loopdemo .card dl .bad dd {
+    color: #c62828;
+}
+#loopdemo .card em {
+    padding: 0 5px;
+    border-radius: 8px;
+    background: #fff1c2;
+    font-size: 10px;
+    font-style: normal;
+}
+#loopdemo .setting {
+    margin-top: 10px;
+    padding: 6px 4px 4px;
+    border-radius: 6px;
+}
+#loopdemo .setting.flash {
+    background: #fff4c2;
+    outline: 2px solid #f5c400;
+}
+#loopdemo .setting .head {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+#loopdemo .setting .name {
+    font-weight: 600;
+}
+#loopdemo .setting .tag {
+    padding: 0 5px;
+    border-radius: 8px;
+    background: #e6eefb;
+    color: #2b6cb0;
+    font-size: 10px;
+}
+#loopdemo .setting output {
+    margin-left: auto;
+    font-weight: 400;
+    color: #444;
+}
+#loopdemo .setting .info {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: #d9d9de;
+    color: #333;
+    font-size: 11px;
+    line-height: 18px;
+}
+#loopdemo .setting input[type='checkbox'] {
+    margin: 4px 0;
+}
+#loopdemo .setting select {
+    width: 100%;
+}
+#loopdemo .setting .what {
+    color: #555;
+    font-size: 11px;
+}
+#loopdemo .setting .explain {
+    margin-top: 4px;
+    padding: 6px 8px;
+    border-left: 3px solid #2b6cb0;
+    background: #f1f5fb;
+    font-size: 11px;
+}
+#loopdemo .setting .explain div {
+    margin-bottom: 3px;
+}
+#loopdemo .setting .watch {
+    color: #2b6cb0;
+}
+#loopdemo .wp {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #1b1b1b;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    color: #fff;
+    font: 700 11px/18px system-ui, sans-serif;
+    text-align: center;
+    cursor: pointer;
+}
+#loopdemo .wp:hover {
+    background: #d62828;
+}
+#loopdemo .wphelp {
+    margin-top: 4px;
+    color: #555;
+    font-size: 11px;
+}
+#loopdemo button.small {
+    flex: none;
+    margin: 0 0 0 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+}
+#loopdemo .issue {
+    margin-top: 6px;
+    padding: 5px 8px;
+    border-left: 4px solid #999;
+    border-radius: 4px;
+    background: #f5f5f7;
+    font-size: 11px;
+}
+#loopdemo .issue.bad {
+    border-left-color: #d62828;
+    background: #fdeeee;
+}
+#loopdemo .issue.warn {
+    border-left-color: #e07b00;
+    background: #fff5e6;
+}
+#loopdemo .issue.ok {
+    border-left-color: #2e8b57;
+    background: #eaf6ef;
+}
+#loopdemo .issue ul {
+    margin: 3px 0 0;
+    padding-left: 16px;
+}
+#loopdemo .issue a {
+    color: #2b6cb0;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+}
+#loopdemo button.small.active {
+    background: #d62828;
+    color: #fff;
+}
+#loopdemo #addWaypoint {
+    position: absolute;
+    z-index: 2;
+    top: 142px;
+    right: 10px;
+    margin: 0;
+    padding: 5px 10px;
+    font-size: 12px;
+    background: #fff;
+    color: #222;
+    border: 0;
+    border-radius: 4px;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+#loopdemo #addWaypoint.active {
+    background: #d62828;
+    color: #fff;
+}
+#loopdemo .wp.via {
+    background: #1d6fd6;
+    border-radius: 4px;
+}
+#loopdemo .wp.approach {
+    background: #2b6cb0;
+    border-color: #fff;
+}
+#loopdemo #panelToggle {
+    display: none;
+    position: absolute;
+    z-index: 6;
+    top: 8px;
+    right: 8px;
+    flex: none;
+    margin: 0;
+    padding: 5px 10px;
+    pointer-events: auto;
+}
+@media (max-width: 799px) {
+    #loopdemo aside {
+        position: absolute;
+        z-index: 5;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: min(340px, 100%);
+    }
+    #loopdemo.closed aside {
+        display: none;
+    }
+    #loopdemo #panelToggle {
+        display: block;
+    }
+}

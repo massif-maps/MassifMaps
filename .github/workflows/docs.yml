@@ -146,13 +146,16 @@ jobs:
         with:
           name: api-ios
           path: website/static/api/ios
-      # The wasm the /preview page and the live examples run, from the newest successful
-      # web-preview run. Best-effort: without it those pages say the module is missing.
+      # The wasm and examples the site runs: the newest successful web-preview run, after waiting for
+      # this commit's own (else the site ships the previous build). Best-effort: else a page says so.
       - name: Download the web SDK (if built)
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          same=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow web-preview.yml \
+            --commit "$GITHUB_SHA" --limit 1 --json databaseId --jq '.[0].databaseId')
+          if [ -n "$same" ]; then gh run watch "$same" --repo "$GITHUB_REPOSITORY" || true; fi
           run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow web-preview.yml \
             --branch master --status success --limit 1 --json databaseId --jq '.[0].databaseId')
           test -n "$run_id"

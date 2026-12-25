@@ -45,6 +45,7 @@ void testCollections();
 void testManeuverArrowFacade();
 void testManeuverArrowEnd();
 void testGeoJSONBareFeature();
+void testGeoJSONExtentKeepsReplacedGround();
 void testRouting();
 void testStatics();
 void testGeneratedFactories();
@@ -480,6 +481,7 @@ int main() {
     testManeuverArrowFacade();
     testManeuverArrowEnd();
     testGeoJSONBareFeature();
+    testGeoJSONExtentKeepsReplacedGround();
     testRouting();
     testStatics();
     testGeneratedFactories();

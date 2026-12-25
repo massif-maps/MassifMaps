@@ -57,7 +57,8 @@ export async function ensureIsolated(serviceWorkerUrl) {
     };
   }
   try {
-    await navigator.serviceWorker.register(serviceWorkerUrl);
+    const coep = 'credentialless' in HTMLIFrameElement.prototype ? 'credentialless' : 'require-corp';
+    await navigator.serviceWorker.register(`${serviceWorkerUrl}?coep=${coep}`);
     // `ready`, not the register() result: right after registering the worker is still installing,
     // and only an ACTIVE one can serve the reload that makes the page isolated.
     await navigator.serviceWorker.ready;

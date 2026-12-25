@@ -437,7 +437,10 @@ cannot start there. `emscripten` fails with
 `web/demo/coi-serviceworker.js` is the way around it: registered from the page, it re-serves every
 response with the two headers and reloads once, which is what makes a static host isolated. COEP is
 **`credentialless`**, not `require-corp` — a tile server sends no
-`Cross-Origin-Resource-Policy`, and `require-corp` would block every tile.
+`Cross-Origin-Resource-Policy`, and `require-corp` would block every tile. Safari has no
+`credentialless` and ignores the header without isolating, so the page registers the worker with
+`?coep=require-corp` when `'credentialless' in HTMLIFrameElement.prototype` is false; tiles there
+need CORS.
 
 Observed working in headless Chromium (2026-09-26): served with no headers, the example runner
 registered the worker, reloaded once under its control, came up isolated and drew. Reproduce it:

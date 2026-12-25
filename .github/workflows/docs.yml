@@ -80,7 +80,29 @@ jobs:
           if-no-files-found: warn
 
   # -------------------------------------------------------------------- iOS API
+  # macOS minutes are scarce: the Jazzy reference is regenerated only when its inputs change, and
+  # reused from the cache otherwise (build-deploy restores it).
+  api-ios-key:
+    runs-on: ubuntu-latest
+    outputs:
+      key: ${{ steps.key.outputs.key }}
+      hit: ${{ steps.lookup.outputs.cache-hit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - id: key
+        run: echo "key=api-ios-${{ hashFiles('all/modules/**', 'all/native/**/*.h', 'scripts/swigpp-objc.py', 'scripts/docs/**') }}" >> "$GITHUB_OUTPUT"
+      - id: lookup
+        uses: actions/cache/restore@v4
+        with:
+          path: website/static/api/ios
+          key: ${{ steps.key.outputs.key }}
+          lookup-only: true
+
   api-ios:
+    needs: api-ios-key
+    if: ${{ needs.api-ios-key.outputs.hit != 'true' }}
     runs-on: macos-latest
     continue-on-error: true
     steps:
@@ -110,6 +132,10 @@ jobs:
           echo "SWIG=$RUNNER_TEMP/swig-src/swig" >> "$GITHUB_ENV"
       - name: Generate iOS Jazzy reference
         run: bash scripts/docs/gen-api-ios.sh
+      - uses: actions/cache/save@v4
+        with:
+          path: website/static/api/ios
+          key: ${{ needs.api-ios-key.outputs.key }}
       - uses: actions/upload-artifact@v4
         with:
           name: api-ios
@@ -119,7 +145,7 @@ jobs:
   # --------------------------------------------------------------- Build & deploy
   build-deploy:
     runs-on: ubuntu-latest
-    needs: [api-android, api-ios]
+    needs: [api-android, api-ios-key, api-ios]
     if: ${{ !cancelled() }}
     environment:
       name: github-pages
@@ -140,6 +166,12 @@ jobs:
         with:
           name: api-android
           path: website/static/api/android
+      - name: Restore iOS API (when not regenerated)
+        uses: actions/cache/restore@v4
+        with:
+          path: website/static/api/ios
+          key: ${{ needs.api-ios-key.outputs.key }}
+          restore-keys: api-ios-
       - name: Download iOS API (if generated)
         uses: actions/download-artifact@v4
         continue-on-error: true

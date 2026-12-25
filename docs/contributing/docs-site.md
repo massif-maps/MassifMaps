@@ -185,6 +185,10 @@ the language sources, then run `javadoc` / `jazzy`. They need the SWIG fork and 
 host with `jazzy` installed — the CI workflow sets these up automatically. See each script's header
 for prerequisites.
 
+CI regenerates the iOS reference (the only macOS job here) only when `all/modules/`, a native
+header, `swigpp-objc.py` or `scripts/docs/` changed; every other deploy restores it from the Actions
+cache, newest entry if the exact one is gone.
+
 ## Live examples, screenshots & videos {#screenshots}
 
 A feature with a live web example shows **that**, not a capture: give the page `mdx: {format: mdx}` in

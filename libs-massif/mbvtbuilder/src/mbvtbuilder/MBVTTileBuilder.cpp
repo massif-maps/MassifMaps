@@ -618,7 +618,7 @@ namespace massif::mbvtbuilder
         {
             layer.data = std::make_shared<MBVTLayerData>();
         }
-        layer.bounds = Bounds::smallest();
+        // Bounds kept: the cull must still cover the replaced ground, or the renderer holds its old tiles for good.
         layer.data->features.clear();
         layer.data->infos.clear();
         invalidateCache();

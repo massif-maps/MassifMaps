@@ -12,6 +12,7 @@
 #include "api/SpecBuilders.h"
 #include "core/MapTile.h"
 #include "core/BinaryData.h"
+#include "core/MapBounds.h"
 #include "core/Variant.h"
 #include "datasources/GeoJSONVectorTileDataSource.h"
 #include "datasources/components/TileData.h"
@@ -128,6 +129,27 @@ void testGeoJSONBareFeature() {
         refused = true;
     }
     TEST_CHECK(refused, "a bare geometry is still refused");
+}
+
+// The cull clips the visible tiles to the source's extent, and the renderer holds a tile the new
+// set has no replacement for. A replaced arrow's ground leaving the extent left it drawn for good.
+void testGeoJSONExtentKeepsReplacedGround() {
+    GeoJSONVectorTileDataSource source(0, 14);
+    int layer = source.createLayer("maneuver");
+    auto line = [](double lon, double lat) {
+        return "{\"type\":\"Feature\",\"properties\":{},\"geometry\":{\"type\":\"LineString\",\"coordinates\":[["
+            + std::to_string(lon) + "," + std::to_string(lat) + "],[" + std::to_string(lon + 0.001) + "," + std::to_string(lat + 0.001) + "]]}}";
+    };
+
+    source.setLayerGeoJSONString(layer, line(6.0, 45.0));
+    MapBounds first = source.getDataExtent();
+    source.setLayerGeoJSONString(layer, line(6.01, 45.01));
+    MapBounds second = source.getDataExtent();
+    TEST_CHECK(second.contains(first), "a layer replaced elsewhere still covers where it was");
+    TEST_CHECK(second.getMax().getX() > first.getMax().getX(), "and the new content");
+
+    source.setLayerGeoJSONString(layer, "{\"type\":\"FeatureCollection\",\"features\":[]}");
+    TEST_CHECK(source.getDataExtent().contains(second), "an emptied layer keeps its ground, to be culled and found empty");
 }
 
 namespace {

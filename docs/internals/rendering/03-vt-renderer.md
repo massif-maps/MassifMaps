@@ -68,6 +68,16 @@ retained `contour` layers at blend 1.0, with nothing active in it at all). `Rend
 separates the two: set by `initializeRenderTile`, cleared by `mergeExistingRenderTile`, which is
 exactly the ground that has no new tile yet.
 
+**...and it needs the cull to still cover the ground.** The cull clips the visible tiles to
+`TileDataSource::getDataExtent`, so ground outside it gets no tile at all, not even an empty one, and
+whatever was drawn there is held for good. A `GeoJSONVectorTileDataSource` extent was the bounds of
+its current features: replacing a maneuver arrow or a route with one elsewhere dropped the old ground
+out of the extent and left pieces of the old one on screen (`setGeoJSON` of a new arrow at each turn,
+a recomputed route). The layer bounds are now kept when a layer is replaced
+(`MBVTTileBuilder::clearLayer`), so the old ground is culled, fetched empty and the held layer fades.
+Not yet seen on a device: the chain is read from the code and the extent test
+(`testGeoJSONExtentKeepsReplacedGround`).
+
 **A hidden layer is not drawn at all.** `setVisible(false)` makes `TileLayer::loadData` hand the
 renderer an empty tile set, but by the rule above nothing replaces the tiles on screen, so they are
 held for good: `visible()` read `false` while the boundaries stayed drawn, and `clearTileCaches`

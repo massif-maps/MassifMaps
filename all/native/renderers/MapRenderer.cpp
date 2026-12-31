@@ -2381,7 +2381,10 @@ namespace massif {
         reportFlattenSwitchTiming(next, input, tilesOwed, deltaSeconds);
         bool waitingForTiles = FlattenSwitch::isWaitingForTiles(next, input);
         terrainOptions->setSwitching(waitingForTiles);
-        if (!waitingForTiles) {
+        if (waitingForTiles) {
+            // The frame that enters the wait asks for none (the gate above runs on the state it entered with): with the tiles already decoded nothing else would, and isSwitching() stayed true.
+            requestRedraw();
+        } else {
             _elevationWarmPending = true; // unknown until the next wait's first warm pass
         }
         if (next.phase == FlattenSwitch::Phase::RAMPING) {

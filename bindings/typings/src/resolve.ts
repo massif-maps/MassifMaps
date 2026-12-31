@@ -2,6 +2,7 @@
  * @internal
  * @module
  */
+import type { ClassName, MethodName, ObjectPath, ValuePath } from './massif-api.js';
 import { ALIASES, BASES, CLASS_NAMES, ENUMS, EVENTS, KIND_OF_CLASS, METHODS, PROPS, SPEC_CLASS } from './schema.js';
 
 /**
@@ -157,6 +158,22 @@ export function resolvePath(cls: string, path: string): PropInfo | null {
         return prop.code === 't' || prop.code === 'p' || prop.code === 'v' ? { code: 'v' } : null;
     }
     return null;
+}
+
+/** Narrows a name known only at run time (a probe list, a settings record) to a readable property path of `cls`. */
+export function isValuePath<C extends ClassName>(cls: C, path: string): path is ValuePath<C> {
+    const info = resolvePath(cls, path);
+    return info !== null && info.code !== 'o';
+}
+
+/** Narrows a name to a property of `cls` that is another object (`terrainOptions`, `style`...). */
+export function isObjectPath<C extends ClassName>(cls: C, path: string): path is ObjectPath<C> {
+    return resolvePath(cls, path)?.code === 'o';
+}
+
+/** Narrows a name to a method of `cls`, or of an object reached through a dotted path. */
+export function isMethodName<C extends ClassName>(cls: C, name: string): name is MethodName<C> {
+    return resolveMethod(cls, name) !== null;
 }
 
 export function findMethod(cls: string, name: string): MethodInfo | null {
